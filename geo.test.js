@@ -35,3 +35,10 @@ test("Renvoie une erreur si les coordonnées n'ont pas la forme de tableaux", ()
 });
 
 // Une levée d'exception est attendue si les valeurs des tableaux start et end ne sont pas des nombres.
+test("Renvoie une erreur si les tableaux contiennent autre chose que des nombres", () => {
+ start = [true, false];
+ end = ["Hello", "World !"];
+ expect(() => {
+  calculateDistance(start, end)
+ }).toThrow();
+})
